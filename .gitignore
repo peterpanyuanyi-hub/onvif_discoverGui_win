@@ -22,7 +22,7 @@ x86/
 [Aa]rm/
 [Aa]rm64/
 bld/
-[Bb]in/
+#[Bb]in/
 [Oo]bj/
 [Ll]og/
 
@@ -181,3 +181,6 @@ ehthumbs.db
 
 # Avalonia
 .avalonia-build-tasks
+
+!bin/
+!bin/**
