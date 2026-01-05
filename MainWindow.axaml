@@ -1,0 +1,105 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="OnvifDiscoverGui.MainWindow" Width="1000" Height="650" Title="ONVIF 设备发现">
+  <Grid ColumnDefinitions="300,*" RowDefinitions="Auto,*">
+    <Border Grid.Column="0" Grid.RowSpan="2" Background="#ECEFF1" Padding="8">
+      <Grid RowDefinitions="Auto,*">
+        <StackPanel Orientation="Horizontal" Spacing="6" Grid.Row="0">
+          <TextBox x:Name="SearchBox" Watermark="Name, location or address" Width="180"/>
+          <Button x:Name="SearchCancelBtn" Content="Cancel" MinWidth="60"/>
+        </StackPanel>
+        <Grid Grid.Row="1">
+          <ListBox x:Name="DeviceList" BorderBrush="#E5E7EB" BorderThickness="1" Padding="4">
+            <ListBox.ContextMenu>
+              <ContextMenu>
+                <MenuItem Header="用浏览器打开" x:Name="OpenBrowserMenu"/>
+                <MenuItem Header="复制设备服务URL" x:Name="CopyUrlMenu"/>
+                <MenuItem Header="导出设备列表为CSV" x:Name="ExportCsvMenu"/>
+              </ContextMenu>
+            </ListBox.ContextMenu>
+            <ListBox.ItemTemplate>
+              <DataTemplate>
+                <Border Classes="device-card" Margin="0,6">
+                  <StackPanel>
+                  <TextBlock Classes="title" Text="{Binding Name}"/>
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="IP"/>
+                    <TextBlock Text="{Binding IP}"/>
+                  </StackPanel>
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Firmware"/>
+                    <TextBlock Text="{Binding Firmware}"/>
+                  </StackPanel>
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Model"/>
+                    <TextBlock Text="{Binding Model}"/>
+                  </StackPanel>
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="RTSP"/>
+                    <TextBlock Text="{Binding RtspUrl}"/>
+                  </StackPanel>
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Address"/>
+                    <TextBlock Text="{Binding Address}"/>
+                  </StackPanel>
+                  <StackPanel Orientation="Horizontal" Spacing="8">
+                    <TextBlock Text="Location"/>
+                    <TextBlock Text="{Binding Location}"/>
+                  </StackPanel>
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+          </ListBox>
+          <Button x:Name="DiscoverBtn" Content="搜索" MinWidth="90" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="8"/>
+        </Grid>
+      </Grid>
+    </Border>
+
+    <DockPanel Grid.Column="1" Grid.Row="0" Margin="8">
+      <ToggleButton x:Name="SettingsToggle" DockPanel.Dock="Left" MinWidth="28" MinHeight="24" Content="▣" ToolTip.Tip="展开/收起设置"/>
+      <Grid x:Name="SettingsPanel" ColumnDefinitions="Auto,120,Auto,120,Auto,150,Auto,90,Auto,Auto" RowDefinitions="Auto" IsVisible="{Binding #SettingsToggle.IsChecked}">
+        <TextBlock Text="Timeout(s):" VerticalAlignment="Center" Grid.Column="0"/>
+        <TextBox Width="120" x:Name="TimeoutBox" Text="2" Grid.Column="1"/>
+        <TextBlock Text="Retries:" VerticalAlignment="Center" Grid.Column="2" Margin="12,0,0,0"/>
+        <TextBox Width="120" x:Name="RetriesBox" Text="1" Grid.Column="3"/>
+        <TextBlock Text="Iface:" VerticalAlignment="Center" Grid.Column="4" Margin="12,0,0,0"/>
+        <ComboBox x:Name="IfaceBox" Width="150" Grid.Column="5"/>
+        <TextBlock Text="TTL:" VerticalAlignment="Center" Grid.Column="6" Margin="12,0,0,0"/>
+        <TextBox Width="90" x:Name="TtlBox" Text="1" Grid.Column="7"/>
+        <CheckBox x:Name="DebugCheck" Content="调试日志" VerticalAlignment="Center" Grid.Column="8" Margin="12,0,0,0"/>
+        <CheckBox x:Name="SaveRawCheck" Content="保存原始报文" VerticalAlignment="Center" Grid.Column="9" Margin="12,0,0,0"/>
+      </Grid>
+    </DockPanel>
+
+    <Grid Grid.Column="1" Grid.Row="1">
+      <Grid Margin="8" RowDefinitions="Auto,*" ColumnDefinitions="*">
+        <Border Classes="toolbar" Grid.Row="0">
+          <Grid ColumnDefinitions="Auto,*,Auto,Auto" VerticalAlignment="Center">
+            <StackPanel Orientation="Horizontal" Spacing="8" Grid.Column="0">
+              <Image x:Name="AppLogo" Width="20" Height="20"/>
+              <TextBlock x:Name="BrandTitle"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="8" Grid.Column="2">
+              <Button x:Name="OpenLogBtn" Content="打开日志目录" ToolTip.Tip="打开日志目录"/>
+              <Button x:Name="ClearLogBtn" Content="清空日志" ToolTip.Tip="清空日志"/>
+            </StackPanel>
+          </Grid>
+        </Border>
+        <Border Grid.Row="1" BorderBrush="#DDD" BorderThickness="1" CornerRadius="6" Padding="6">
+          <Grid RowDefinitions="Auto, *">
+            <StackPanel Orientation="Horizontal" Spacing="12" Grid.Row="0">
+              <TextBlock x:Name="StatusText"/>
+              <TextBlock x:Name="MatchText"/>
+            </StackPanel>
+            <ListBox x:Name="LogList" Grid.Row="1" Classes="log-list" Background="#FFFFFF" BorderBrush="#E5E7EB" BorderThickness="1">
+              <ListBox.ItemTemplate>
+                <DataTemplate>
+                  <TextBlock Text="{Binding Header}"/>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </Grid>
+        </Border>
+      </Grid>
+    </Grid>
+  </Grid>
+</Window>
